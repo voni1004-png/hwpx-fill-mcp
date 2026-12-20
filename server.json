@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voni1004-png/hwpx-fill-mcp",
+  "title": "HWPX-Fill MCP",
+  "description": "Lossless KS X 6101 HWPX MCP server for inspecting, filling split XML runs, cloning dynamic table rows, extracting text, and validating Korean HWPX documents.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/voni1004-png/hwpx-fill-mcp",
+  "repository": {
+    "url": "https://github.com/voni1004-png/hwpx-fill-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "hwpx-fill-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HWPX_ALLOWED_DIRS",
+          "description": "Optional OS-separated allow-list of folders the server may read or write",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

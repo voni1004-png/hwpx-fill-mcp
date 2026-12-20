@@ -1,0 +1,26 @@
+# hwpx-fill-mcp
+
+> Lossless MCP server and CLI for reading, filling, and validating Korean HWPX (KS X 6101) documents without breaking original formatting, tables, headers, or footers.
+
+`hwpx-fill-mcp` enables AI agents to automate Korean public-sector and enterprise `.hwpx` forms using a deterministic 4-step workflow (`inspect -> fill -> extract -> validate`). It merges split XML runs (`<hp:run>/<hp:t>`) while preserving `charPrIDRef`, dynamically clones table rows with `rowCnt`/`cellAddr`/`rowSpan` recalculation, removes stale `<hp:linesegarray>` caches, syncs `BinData` manifest entries, and packs strict KS X 6101 ZIP archives (`mimetype` first, `ZIP_STORED`).
+
+## Core MCP Tools
+
+- `hwpx_inspect(file_path)`: Discover all `{{placeholder}}` keys (including split XML runs), `{{#marker}}` repeating blocks, table schemas, headers/footers, and `BinData` image slots.
+- `hwpx_fill(template_path, output_path, values, tables?, images?, strict?)`: Losslessly fill placeholders, dynamically clone table rows, optionally replace images, and write an atomic KS X 6101 `.hwpx` file without modifying the source template.
+- `hwpx_extract_text(file_path, format="markdown"|"json", include_tables=True)`: Deterministically extract headers, body paragraphs, tables, and footers.
+- `hwpx_validate(file_path)`: Run structural and quality gate checks (`INVALID_MIMETYPE_ORDER`, `INVALID_MIMETYPE_COMPRESSION`, `UNRESOLVED_PLACEHOLDER`, `TABLE_ROWCNT_MISMATCH`, `CELL_ADDR_MISMATCH`, `MISSING_BINDATA`, `CELL_OVERFLOW_RISK`) with actionable `fix_hint` guidance.
+- `hwpx_check_credits()`: Check local unlimited free mode and upcoming hosted batch/PDF conversion add-ons.
+
+## Recommended Agent Workflow
+
+1. Call `hwpx_inspect` on the template `.hwpx` to get exact placeholder keys, table markers/indices, and image IDs.
+2. Call `hwpx_fill` with a new `output_path` (never overwrite the template).
+3. Call `hwpx_extract_text` on the generated `.hwpx` to verify semantic content.
+4. Call `hwpx_validate` on the generated `.hwpx`. Confirm `gate_passed: true`; if `false`, follow each issue's `fix_hint` and re-run from the original template.
+
+## Docs
+
+- [README (EN)](https://github.com/voni1004-png/hwpx-fill-mcp/blob/main/README.md)
+- [README (KO)](https://github.com/voni1004-png/hwpx-fill-mcp/blob/main/README.ko.md)
+- [Agent Skill](https://github.com/voni1004-png/hwpx-fill-mcp/blob/main/skills/hwpx-fill/SKILL.md)

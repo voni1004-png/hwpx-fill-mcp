@@ -1,0 +1,19 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+# HWPX-Fill MCP - local stdio server for lossless KS X 6101 HWPX processing.
+# Pure Python + lxml. No external office suite or API key required.
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      allowedDirs:
+        type: string
+        description: "Optional allow-list of folders the server may read or write, separated by the OS path separator (HWPX_ALLOWED_DIRS)."
+  commandFunction: |-
+    (config) => ({
+      command: "uvx",
+      args: ["hwpx-fill-mcp"],
+      env: config.allowedDirs ? { HWPX_ALLOWED_DIRS: config.allowedDirs } : {}
+    })

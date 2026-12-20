@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hwpx-fill-mcp"
+version = "0.1.0"
+description = "Lossless KS X 6101 HWPX MCP server & CLI for reading, filling, dynamic table row cloning, and validating Korean HWPX documents without breaking formatting."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "DG K", email = "voni1004-png@users.noreply.github.com" },
+]
+keywords = [
+  "mcp",
+  "hwpx",
+  "hangul",
+  "hancom",
+  "ks-x-6101",
+  "korean-documents",
+  "template-engine",
+  "ai-agent",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Text Processing :: Markup :: XML",
+]
+dependencies = [
+  "mcp>=1.0,<2",
+  "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+hwpx-fill-mcp = "hwpx_fill_mcp.server:main"
+hwpx-fill = "hwpx_fill_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/voni1004-png/hwpx-fill-mcp"
+Repository = "https://github.com/voni1004-png/hwpx-fill-mcp"
+Issues = "https://github.com/voni1004-png/hwpx-fill-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hwpx_fill_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

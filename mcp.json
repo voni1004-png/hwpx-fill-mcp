@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "hwpx-fill": {
+      "command": "uvx",
+      "args": [
+        "hwpx-fill-mcp"
+      ],
+      "env": {
+        "HWPX_ALLOWED_DIRS": "/absolute/path/to/documents"
+      }
+    }
+  }
+}
