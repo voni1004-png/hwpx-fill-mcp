@@ -4,6 +4,12 @@
 
 `hwpx-fill-mcp` enables AI agents to automate Korean public-sector and enterprise `.hwpx` forms using a deterministic 4-step workflow (`inspect -> fill -> extract -> validate`). It merges split XML runs (`<hp:run>/<hp:t>`) while preserving `charPrIDRef`, dynamically clones table rows with `rowCnt`/`cellAddr`/`rowSpan` recalculation, removes stale `<hp:linesegarray>` caches, syncs `BinData` manifest entries, and packs strict KS X 6101 ZIP archives (`mimetype` first, `ZIP_STORED`).
 
+## Install / run (for AI agents)
+
+- Instant run from GitHub (works now, PyPI pending): `uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill-mcp` (MCP stdio server); CLI: `uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill --help`
+- After PyPI release: `uvx hwpx-fill-mcp`
+- Registry name: `io.github.voni1004-png/hwpx-fill-mcp`; manifests: `server.json`, `smithery.yaml`, `mcp.json`; skill: `skills/hwpx-fill/SKILL.md`
+
 ## Core MCP Tools
 
 - `hwpx_inspect(file_path)`: Discover all `{{placeholder}}` keys (including split XML runs), `{{#marker}}` repeating blocks, table schemas, headers/footers, and `BinData` image slots.

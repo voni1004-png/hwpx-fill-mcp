@@ -3,6 +3,12 @@ name: hwpx-fill
 description: Losslessly inspect, fill, extract text from, and validate Korean HWPX (KS X 6101) documents using hwpx-fill-mcp without breaking original styles, tables, headers, or footers.
 ---
 
+## Install / run
+
+- MCP server (stdio), instant from GitHub: `uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill --help`
+- After PyPI release: `uvx hwpx-fill-mcp`
+
 # HWPX-Fill Agent Skill
 
 Use `hwpx-fill-mcp` whenever you need to read, populate, or quality-check Korean public-sector or enterprise `.hwpx` (KS X 6101) documents such as quotations, proposals, official forms, and reports.

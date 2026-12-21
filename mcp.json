@@ -3,6 +3,17 @@
     "hwpx-fill": {
       "command": "uvx",
       "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/hwpx-fill-mcp.git",
+        "hwpx-fill-mcp"
+      ],
+      "env": {
+        "HWPX_ALLOWED_DIRS": "/absolute/path/to/documents"
+      }
+    },
+    "hwpx-fill-pypi": {
+      "command": "uvx",
+      "args": [
         "hwpx-fill-mcp"
       ],
       "env": {

@@ -7,6 +7,33 @@
 
 Read, fill, dynamically clone table rows, replace embedded images, and structurally validate Korean `.hwpx` documents **without breaking original Hancom Hangul formatting, styles, merged cells, headers, or footers**.
 
+## For AI Agents (Instant Run via GitHub)
+
+PyPI publication is pending, so run the server straight from GitHub (requires [`uv`](https://docs.astral.sh/uv/)):
+
+```bash
+# MCP server over stdio (works now, no PyPI needed)
+uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill-mcp
+
+# CLI
+uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill --help
+```
+
+MCP client config (Cursor / Claude Desktop / Claude Code):
+
+```json
+{
+  "mcpServers": {
+    "hwpx-fill": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/voni1004-png/hwpx-fill-mcp.git", "hwpx-fill-mcp"]
+    }
+  }
+}
+```
+
+After the PyPI release: `uvx hwpx-fill-mcp`. Machine-readable metadata: [`llms.txt`](llms.txt), [`server.json`](server.json) (registry name `io.github.voni1004-png/hwpx-fill-mcp`), [`smithery.yaml`](smithery.yaml), [`mcp.json`](mcp.json), Agent Skill [`skills/hwpx-fill/SKILL.md`](skills/hwpx-fill/SKILL.md).
+
 ## Why hwpx-fill-mcp?
 
 Korean public-sector and enterprise forms use **HWPX (KS X 6101)**. Naive string replacement breaks HWPX files because:
