@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/hwpx-fill-mcp -->
 # hwpx-fill-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-hwpx-fill-mcp-ba3c9aab/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-hwpx-fill-mcp-ba3c9aab)
+
 [![HWPX-Fill MCP on Glama](https://glama.ai/mcp/servers/voni1004-png/hwpx-fill-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/hwpx-fill-mcp)
 
 **Lossless KS X 6101 HWPX MCP Server & CLI for AI Agents.**

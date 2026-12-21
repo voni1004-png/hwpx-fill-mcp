@@ -1,5 +1,7 @@
 # hwpx-fill-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-hwpx-fill-mcp-ba3c9aab/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-hwpx-fill-mcp-ba3c9aab)
+
 **AI 에이전트를 위한 무손실 KS X 6101 HWPX MCP 서버 & CLI.**
 
 한국 공공·기업용 `.hwpx` 문서를 **원본 서식·글꼴(`charPrIDRef`)·병합 표·머리말·꼬리말을 전혀 깨뜨리지 않고** 읽고·채우고·검증합니다.
