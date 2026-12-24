@@ -1,6 +1,6 @@
 """hwpx-fill-mcp: Lossless KS X 6101 HWPX read, fill, and validate MCP server."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .engine import (
     check_credits,

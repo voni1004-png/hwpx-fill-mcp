@@ -1,6 +1,6 @@
 ---
 name: hwpx-fill
-description: Losslessly inspect, fill, extract text from, and validate Korean HWPX (KS X 6101) documents using hwpx-fill-mcp without breaking original styles, tables, headers, or footers.
+description: Losslessly inspect, fill, extract text from, and validate Korean HWPX (KS X 6101) documents, cross-check them against XLSX statements, audit before submission, mask personal information, and batch-generate ledgers using hwpx-fill-mcp without breaking original styles, tables, headers, or footers.
 ---
 
 ## Install / run
@@ -49,3 +49,17 @@ Always follow this exact sequence:
 - **Split XML runs:** You do not need to manually edit XML when Hangul splits `{{co` + `mpany}}` across runs — `hwpx_inspect` and `hwpx_fill` merge them automatically while keeping the first run's `charPrIDRef`.
 - **Image formats:** Use PNG, JPEG, GIF, or BMP when replacing `BinData` images for Hancom Office compatibility.
 - **Skipping validation:** Never skip `hwpx_validate` after `hwpx_fill`.
+
+## Pre-submission Workflow (v0.2.0)
+
+1. **Cross-check the statement (`hwpx_xref_excel`)**
+   - Call `hwpx_xref_excel(hwpx_path, statement_path)`. If `matched` is `false`, read `findings` (`code`, `location`, `hwpx_value`, `statement_value`).
+   - To correct numbers from the statement, call again with `sync=true` and a new `output_path`, then re-run the cross-check on the copy. Missing items must be fixed manually.
+2. **Audit before submission (`hwpx_submission_audit`)**
+   - Call `hwpx_submission_audit(file_path)`. `gate_passed` is `true` only when there are no errors.
+   - If `PII_DETECTED` appears, call again with `write_masked_copy=true` (or `masked_output_path`), check `masked_copy.verified_clean`, and review the copy: names and addresses are not detected automatically.
+3. **Batch ledgers (`hwpx_batch_fill`)**
+   - Call `hwpx_inspect` on the template to learn placeholder keys; make sure the CSV/XLSX headers match them (or pass `field_map`).
+   - Call `hwpx_batch_fill(template_path, data_path, output_dir, filename_pattern="ledger_{parcel_id}.hwpx")`, then audit a sample of outputs.
+
+All v0.2.0 results include `schema_version`, `error.code`/`error_code` on failure, and `next_step`. Inputs are never modified.

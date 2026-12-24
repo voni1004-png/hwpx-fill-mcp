@@ -1,0 +1,136 @@
+{
+  "xref": {
+    "matched": false,
+    "summary": {
+      "hwpx_tables": [
+        "Contents/section0.xml:table[0]"
+      ],
+      "statement_tables": [
+        "내역"
+      ],
+      "items_matched": 3,
+      "values_compared": 10,
+      "body_totals_checked": 1,
+      "error_count": 5,
+      "warning_count": 2
+    }
+  },
+  "xref_findings": [
+    {
+      "code": "XREF_VALUE_MISMATCH",
+      "location": "Contents/section0.xml:table[0]:row[2]:amount",
+      "message": "'숲가꾸기 설계' 금액 differs: HWPX=140000 vs statement=150000 (diff -10000)."
+    },
+    {
+      "code": "XREF_VALUE_MISMATCH",
+      "location": "Contents/section0.xml:table[0]:row[3]:qty",
+      "message": "'목재휀스' 수량 differs: HWPX=10 vs statement=12 (diff -2)."
+    },
+    {
+      "code": "XREF_VALUE_MISMATCH",
+      "location": "Contents/section0.xml:table[0]:row[3]:amount",
+      "message": "'목재휀스' 금액 differs: HWPX=200000 vs statement=240000 (diff -40000)."
+    },
+    {
+      "code": "XREF_MISSING_IN_STATEMENT",
+      "location": "Contents/section0.xml:table[0]:row[4]",
+      "message": "HWPX item '운반' is not in the statement."
+    },
+    {
+      "code": "XREF_TOTAL_MISMATCH",
+      "location": "Contents/section0.xml:table[0]:row[5]:amount",
+      "message": "Table total 금액 differs: HWPX=570000 vs statement=620000."
+    },
+    {
+      "code": "XREF_MISSING_IN_HWPX",
+      "location": "statement:내역:row[5]",
+      "message": "Statement item '표지판 설치' is not in the HWPX table."
+    },
+    {
+      "code": "XREF_BODY_TOTAL_MISMATCH",
+      "location": "Contents/section0.xml:p[1]",
+      "message": "Body text '합계' says 570000 but the statement total is 620000."
+    }
+  ],
+  "sync_changes": [
+    {
+      "location": "Contents/section0.xml:table[0]:row[2]:amount",
+      "item": "숲가꾸기 설계",
+      "field": "amount",
+      "old": "140,000",
+      "new": "150,000"
+    },
+    {
+      "location": "Contents/section0.xml:table[0]:row[3]:qty",
+      "item": "목재휀스",
+      "field": "qty",
+      "old": "10",
+      "new": "12"
+    },
+    {
+      "location": "Contents/section0.xml:table[0]:row[3]:amount",
+      "item": "목재휀스",
+      "field": "amount",
+      "old": "200,000",
+      "new": "240,000"
+    },
+    {
+      "location": "Contents/section0.xml:table[0]:row[5]:amount",
+      "item": "합계",
+      "field": "amount",
+      "old": "570,000",
+      "new": "620,000"
+    },
+    {
+      "location": "Contents/section0.xml:p[1]",
+      "item": "합계",
+      "field": "body_total",
+      "old": "570,000",
+      "new": "620,000"
+    }
+  ],
+  "after_sync_findings": [
+    "XREF_MISSING_IN_STATEMENT",
+    "XREF_MISSING_IN_HWPX"
+  ],
+  "audit_findings": [
+    {
+      "code": "TABLE_LINE_AMOUNT_MISMATCH",
+      "message": "'설계': 수량 3 x 단가 50000 = 150000 but 금액 is 140000."
+    },
+    {
+      "code": "UNREPLACED_FIELD",
+      "message": "Unreplaced field '{{manager_name}}' remains."
+    },
+    {
+      "code": "PII_DETECTED",
+      "message": "Possible personal information (kr_rrn, medium): ******-*******"
+    },
+    {
+      "code": "PII_DETECTED",
+      "message": "Possible personal information (kr_mobile, high): 010-****-****"
+    },
+    {
+      "code": "PII_DETECTED",
+      "message": "Possible personal information (email, high): t***@***.invalid"
+    }
+  ],
+  "masked_copy": {
+    "output_path": "/workspace/hwpx-fill-mcp/docs/demo/submission_sample_masked.hwpx",
+    "masked_count": 3,
+    "verified_clean": true,
+    "remaining_after_mask": 0,
+    "raw_values_left_in_package": 0,
+    "masked_outside_sections": 0,
+    "removed_preview_parts": [],
+    "unmasked_spans": 0
+  },
+  "batch": {
+    "generated_count": 3,
+    "outputs": [
+      "ledger_P-001.hwpx",
+      "ledger_P-002.hwpx",
+      "ledger_P-003.hwpx"
+    ]
+  }
+}

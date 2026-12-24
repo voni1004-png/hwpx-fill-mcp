@@ -1,6 +1,6 @@
 # Instant run from GitHub (PyPI pending): uvx --from git+https://github.com/voni1004-png/hwpx-fill-mcp.git hwpx-fill-mcp
 # Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
-# HWPX-Fill MCP - local stdio server for lossless KS X 6101 HWPX processing.
+# HWPX-Fill MCP - local stdio server for lossless KS X 6101 HWPX processing, statement cross-check, pre-submission audit and batch generation.
 # Pure Python + lxml. No external office suite or API key required.
 
 startCommand:

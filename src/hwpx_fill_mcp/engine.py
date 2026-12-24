@@ -1429,6 +1429,9 @@ def check_credits() -> dict[str, Any]:
             "hwpx_fill",
             "hwpx_extract_text",
             "hwpx_validate",
+            "hwpx_xref_excel",
+            "hwpx_submission_audit",
+            "hwpx_batch_fill",
         ],
         "hosted_addons_roadmap": {
             "status": "coming_soon",

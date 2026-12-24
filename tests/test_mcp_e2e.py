@@ -34,7 +34,11 @@ async def _run_e2e(tmp_path: Path) -> None:
                 "hwpx_extract_text",
                 "hwpx_validate",
                 "hwpx_check_credits",
+                "hwpx_xref_excel",
+                "hwpx_submission_audit",
+                "hwpx_batch_fill",
             }
+            assert len(tool_names) <= 8
 
             def _parse(res) -> dict:
                 txt = res.content[0].text

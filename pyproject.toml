@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hwpx-fill-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Lossless KS X 6101 HWPX MCP server & CLI for reading, filling, dynamic table row cloning, and validating Korean HWPX documents without breaking formatting."
 readme = "README.md"
 license = { text = "MIT" }
@@ -37,6 +37,7 @@ classifiers = [
 dependencies = [
   "mcp>=1.0,<2",
   "lxml>=5.0",
+  "openpyxl>=3.1",
 ]
 
 [project.optional-dependencies]

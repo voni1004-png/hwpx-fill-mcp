@@ -17,6 +17,9 @@
 - `hwpx_extract_text(file_path, format="markdown"|"json", include_tables=True)`: Deterministically extract headers, body paragraphs, tables, and footers.
 - `hwpx_validate(file_path)`: Run structural and quality gate checks (`INVALID_MIMETYPE_ORDER`, `INVALID_MIMETYPE_COMPRESSION`, `UNRESOLVED_PLACEHOLDER`, `TABLE_ROWCNT_MISMATCH`, `CELL_ADDR_MISMATCH`, `MISSING_BINDATA`, `CELL_OVERFLOW_RISK`) with actionable `fix_hint` guidance.
 - `hwpx_check_credits()`: Check local unlimited free mode and upcoming hosted batch/PDF conversion add-ons.
+- `hwpx_xref_excel(hwpx_path, statement_path, sheet_name?, sync?=false, output_path?, tolerance?=0, check_body_totals?=true, overwrite?=false)`: Cross-check 수량/단가/금액 and totals in HWPX tables and labelled body totals against an XLSX/CSV statement. Findings: `XREF_VALUE_MISMATCH`, `XREF_TOTAL_MISMATCH`, `XREF_BODY_TOTAL_MISMATCH`, `XREF_MISSING_IN_STATEMENT`, `XREF_MISSING_IN_HWPX`, `XREF_VALUE_UNREADABLE`. `sync=true` writes a new corrected `.hwpx` at `output_path`.
+- `hwpx_submission_audit(file_path, masked_output_path?, write_masked_copy?=false, detect_pii?=true, pii_types?, min_confidence?="medium", tolerance?=0, overwrite?=false)`: Pre-submission audit: KS X 6101 structure, table arithmetic (`TABLE_LINE_AMOUNT_MISMATCH`, `TABLE_SUM_MISMATCH`), unreplaced fields (`UNREPLACED_FIELD`, `BLANK_MARKER`), broken images (`BROKEN_IMAGE`, `MISSING_BINDATA`), Korean PII (`PII_DETECTED`, masked previews only). Optional masked copy is verified by re-opening it (`masked_copy.verified_clean`).
+- `hwpx_batch_fill(template_path, data_path, output_dir, filename_pattern?, key_column?, sheet_name?, field_map?, strict?=true, overwrite?=false)`: Generate one `.hwpx` per CSV/XLSX row from a `{{placeholder}}` template.
 
 ## Recommended Agent Workflow
 
@@ -30,3 +33,11 @@
 - [README (EN)](https://github.com/voni1004-png/hwpx-fill-mcp/blob/main/README.md)
 - [README (KO)](https://github.com/voni1004-png/hwpx-fill-mcp/blob/main/README.ko.md)
 - [Agent Skill](https://github.com/voni1004-png/hwpx-fill-mcp/blob/main/skills/hwpx-fill/SKILL.md)
+
+## Pre-submission Workflow (v0.2.0)
+
+1. `hwpx_xref_excel(hwpx_path, statement_path)` -> review `findings`; optionally `sync=true, output_path=...` and re-check the copy.
+2. `hwpx_submission_audit(file_path)` -> `gate_passed`; for `PII_DETECTED` use `write_masked_copy=true` and check `masked_copy.verified_clean`.
+3. `hwpx_batch_fill(template_path, data_path, output_dir)` -> one document per row; audit samples.
+
+CLI equivalents: `hwpx-fill xref`, `hwpx-fill audit`, `hwpx-fill batch`.
